@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env*
+!.env.example
+*.local
+*.db*
+*.sqlite*
+*.pem
+*.key
+*.log
+private/
+QA/
+Natural-Aromas.html

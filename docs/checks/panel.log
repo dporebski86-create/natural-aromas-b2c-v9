@@ -1,0 +1,6 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> natural-aromas-v9@0.1.0 test:panel
+> node tests/panel.mjs
+
+PASS storefront -> 3 trial orders -> admin login -> simulated payment -> packing -> cancellation -> stock persist -> billing JSON -> mobile -> logout

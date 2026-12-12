@@ -1,0 +1,1320 @@
+:root {
+  --bar: 88px;
+  --paper: #fbfaf4;
+  --green: #253c2c;
+  --olive: #586640;
+  --line: #d5d7c8;
+}
+html {
+  scroll-padding-top: var(--bar);
+}
+header,
+header.overlay {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fbfaf4f5;
+  backdrop-filter: blur(16px);
+  height: var(--bar);
+  padding: 0 4.65%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+}
+header nav {
+  grid-column: 2;
+  grid-row: 1;
+  gap: 2.6vw;
+}
+header nav a {
+  font-size: 14px;
+}
+header .logo,
+.logo {
+  position: static;
+  transform: none;
+  flex-direction: row;
+  gap: 11px;
+  letter-spacing: -0.043em;
+  font-size: clamp(28px, 2.25vw, 40px);
+  text-transform: none;
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+}
+.logo svg {
+  color: #394e32;
+}
+.tools {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  gap: 24px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.story {
+  height: calc(260svh - var(--bar));
+}
+.theatre {
+  --s: 0;
+  --px: 0;
+  --py: 0;
+  --swell: 0;
+  --drift: 0;
+  --ink: #283c25;
+  --accent: #596534;
+  --wash: #e1ebbe;
+  --tilt: 11deg;
+  position: sticky;
+  top: var(--bar);
+  height: calc(100svh - var(--bar));
+  min-height: 520px;
+  isolation: isolate;
+  overflow: hidden;
+  background: #faf9ef;
+  color: var(--ink);
+  transition: color 0.6s;
+}
+.chapter1 {
+  --ink: #673717;
+  --accent: #a25413;
+  --wash: #ffce85;
+  --tilt: -12deg;
+}
+.chapter2 {
+  --ink: #632f2b;
+  --accent: #a04b45;
+  --wash: #ffc7c3;
+  --tilt: -9deg;
+}
+.wall,
+.underlight,
+.composition {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.wall {
+  object-fit: cover;
+  opacity: 0.88;
+  transform: scale(1.09)
+    translate(calc(var(--px) * -2%), calc(var(--s) * 4% - 2%));
+}
+.underlight {
+  background: var(--wash);
+  mask-image: radial-gradient(ellipse at 50% 56%, #000b, transparent 71%);
+  transition: background 0.85s;
+}
+.eyebrow,
+.choice,
+.controls,
+.skip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  z-index: 5;
+}
+.eyebrow,
+.choice {
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.eyebrow {
+  gap: 18px;
+  top: 7.3%;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.eyebrow span {
+  width: 38px;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.58;
+}
+.composition {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.42s,
+    visibility 0s 0.6s;
+  perspective: 1500px;
+}
+.composition.current {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.55s 0.09s;
+}
+.lettering {
+  position: absolute;
+  top: 43%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  font: 500 10.1vw/0.92 var(--serif);
+  letter-spacing: -0.062em;
+  z-index: 1;
+  transform: translateY(calc(-50% - var(--drift) * 15%));
+}
+.lettering > * {
+  position: absolute;
+  transition: translate 0.9s cubic-bezier(0.15, 0.7, 0.22, 1);
+}
+.lettering span {
+  right: 61%;
+  translate: -12vw 0;
+}
+.lettering em {
+  left: 61%;
+  color: var(--accent);
+  translate: 12vw 0;
+}
+.current .lettering span {
+  translate: calc(var(--swell) * -2vw) 0;
+}
+.current .lettering em {
+  translate: calc(var(--swell) * 2vw) 0;
+}
+.set1 .lettering span {
+  right: 64%;
+}
+.set1 .lettering em,
+.set2 .lettering em {
+  font-size: 7.05vw;
+  left: 63%;
+  letter-spacing: -0.059em;
+}
+.set2 .lettering em {
+  left: 61%;
+  font-size: 7.8vw;
+}
+.vessel,
+.cast {
+  position: absolute;
+  top: 43%;
+  left: 50%;
+}
+.vessel {
+  height: min(53%, 31vw);
+  z-index: 3;
+  transform: translate(-50%, calc(-50% + var(--drift) * -6%))
+    rotateY(calc(var(--px) * 10deg)) rotateX(calc(var(--py) * -7deg))
+    rotate(calc(var(--tilt) + var(--swell) * -14deg + var(--px) * 3deg))
+    scale(calc(1 + 0.095 * var(--swell)));
+}
+.bottle {
+  height: 100%;
+  width: auto;
+  display: block;
+  filter: drop-shadow(14px 28px 19px #3a391d34);
+  transform: translateY(-28%) rotate(-24deg) scale(0.74);
+  transition: transform 0.8s cubic-bezier(0.16, 0.76, 0.26, 1);
+}
+.current .bottle {
+  transform: none;
+}
+.set1 .vessel {
+  height: min(42%, 21vw);
+}
+.cast {
+  top: 73%;
+  width: min(17vw, 29vh);
+  height: 2.2%;
+  border-radius: 100%;
+  background: #464c2747;
+  filter: blur(11px);
+  transform: translate(-50%, -50%) scale(calc(1 - var(--swell) * 0.35));
+}
+.float {
+  position: absolute;
+  aspect-ratio: 1;
+  --travel: 12;
+  --spin: 22;
+  --parallax: 38;
+  transform: translate(
+      calc(var(--px) * var(--parallax) * 1px),
+      calc(
+        (var(--drift) * 0.17 - 0.5) * var(--travel) * 1vh + var(--py) *
+          var(--parallax) * 1px
+      )
+    )
+    rotate(calc(var(--s) * var(--spin) * 1deg + var(--angle, 0deg)));
+  z-index: 2;
+}
+.float img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transform: translateY(40%) rotate(-32deg) scale(0.73);
+  transition: transform 1s cubic-bezier(0.16, 0.76, 0.26, 1);
+  filter: drop-shadow(8px 18px 12px #43431224);
+}
+.current .float img {
+  transform: none;
+}
+.float0 {
+  width: 22%;
+  left: -6%;
+  top: -19%;
+  --angle: 110deg;
+  --travel: -19;
+  --parallax: 55;
+  --spin: 36;
+  filter: blur(1.7px);
+}
+.float1 {
+  width: 25%;
+  right: -6%;
+  bottom: -10%;
+  --angle: -59deg;
+  --travel: 15;
+  --parallax: 74;
+  --spin: -35;
+  filter: blur(3px);
+}
+.float2 {
+  width: 8%;
+  top: 24%;
+  left: 28%;
+  --angle: 22deg;
+  --travel: 15;
+  --spin: -73;
+}
+.float3 {
+  width: 12.3%;
+  top: 53%;
+  left: 19%;
+  --angle: -20deg;
+  --travel: -9;
+  --spin: 51;
+  --parallax: 48;
+}
+.float4 {
+  width: 5.8%;
+  top: 66%;
+  left: 35%;
+  --angle: 77deg;
+  --travel: 10;
+  --spin: -125;
+}
+.float5 {
+  width: 10%;
+  right: 25%;
+  top: 53%;
+  --angle: 85deg;
+  --travel: -13;
+  --spin: -35;
+}
+.float6 {
+  width: 5%;
+  top: 18%;
+  right: 33%;
+  --angle: -32deg;
+  --travel: -12;
+  --parallax: 25;
+  --spin: 120;
+}
+.float7 {
+  width: 9%;
+  top: 22%;
+  right: 11%;
+  --angle: 20deg;
+  --travel: 13;
+  --parallax: 62;
+  --spin: 46;
+}
+.set1 .float2,
+.set2 .float2 {
+  width: 12%;
+  left: 20%;
+  top: 19%;
+}
+.set1 .float3,
+.set2 .float3 {
+  width: 16%;
+  left: 14%;
+  top: 50%;
+}
+.set1 .float7,
+.set2 .float7 {
+  width: 12%;
+}
+.choice {
+  bottom: 7.4%;
+  flex-direction: column;
+  gap: 2.4vh;
+}
+.choice h1 {
+  font:
+    500 15px Manrope,
+    sans-serif;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+.choice i {
+  width: 4px;
+  height: 4px;
+  border-radius: 100%;
+  background: var(--accent);
+}
+.choice .btn {
+  min-height: 52px;
+  background: var(--ink);
+  padding: 0 27px;
+  gap: 25px;
+}
+.choice .btn:hover {
+  background: var(--accent);
+  transform: translateY(-3px);
+}
+.controls,
+.skip {
+  bottom: 5.5%;
+  gap: 10px;
+}
+.controls {
+  left: 4.7%;
+}
+.controls .circle {
+  border-color: currentColor;
+  background: #fff9;
+}
+.controls .circle:hover {
+  background: var(--ink);
+  color: white;
+}
+.count {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 12px;
+  margin-left: 12px;
+}
+.count span {
+  width: 90px;
+  height: 1px;
+  background: #34432840;
+}
+.count b {
+  background: var(--ink);
+  display: block;
+  height: 2px;
+}
+.skip {
+  right: 4.7%;
+  height: 44px;
+  font-size: 13px;
+  font-weight: 700;
+  padding-inline: 16px;
+  border-radius: 33px;
+  background: #fffefaed;
+  gap: 15px;
+}
+.skip:hover {
+  background: var(--ink);
+  color: white;
+}
+.atlas {
+  display: grid;
+  grid-template-columns: 1.04fr 1fr;
+  gap: 10%;
+  align-items: start;
+  padding-block: 9vw;
+}
+.still-life {
+  position: sticky;
+  top: calc(var(--bar) + 4vh);
+  isolation: isolate;
+}
+.art {
+  overflow: hidden;
+  aspect-ratio: 1/1.1;
+  max-height: 76svh;
+  border-radius: 50% 50% 0 0;
+  clip-path: inset(calc(17% - var(--open, 1) * 17%) 0 0);
+}
+.art .photo {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+.art img {
+  transform: scale(1.2) translateY(calc((0.5 - var(--t, 0.5)) * 13%));
+}
+.loose {
+  position: absolute;
+  left: -13%;
+  bottom: 4%;
+  width: 51%;
+  transform: translateY(calc((var(--t, 0.5) - 0.5) * 56%))
+    rotate(calc(24deg - var(--t, 0.5) * 30deg));
+  filter: drop-shadow(10px 24px 12px #292a1436);
+}
+.collection-link {
+  position: absolute;
+  bottom: 6%;
+  right: 6%;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  background: var(--paper);
+  padding: 17px 25px;
+  border-radius: 60px;
+  font-size: 14px;
+}
+.scent-list {
+  padding-top: 2vw;
+}
+.scent-list h2 {
+  margin-bottom: 2.6vw;
+}
+.options button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 1.7vw;
+  font: 500 clamp(23px, 2.5vw, 52px)/1.1 var(--serif);
+  letter-spacing: -0.03em;
+  padding: 1.02vw 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+.options button:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.options img {
+  width: clamp(44px, 3.8vw, 72px);
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+.options small {
+  font: 500 11px Manrope;
+}
+.options button svg {
+  margin-left: auto;
+  opacity: 0;
+  transition: 0.3s;
+}
+.options button:hover svg,
+.options button[aria-pressed="true"] svg {
+  opacity: 1;
+}
+.options button[aria-pressed="true"] {
+  color: #636837;
+  font-style: italic;
+}
+.scent-list > .under {
+  margin-top: 24px;
+}
+.compact {
+  display: none;
+}
+@keyframes crop {
+  from {
+    clip-path: circle(0% at 50% 50%);
+  }
+  to {
+    clip-path: circle(75% at 50% 50%);
+  }
+}
+.art .photo {
+  animation: crop 0.75s both;
+}
+.manifest {
+  height: clamp(570px, 78svh, 940px);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #f6f1e4;
+  clip-path: inset(0 calc(12% - var(--open, 1) * 12%));
+}
+.water,
+.veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.water {
+  left: 39%;
+  width: 61%;
+  transform: scale(1.22) translateY(calc((0.5 - var(--t, 0.5)) * 16%));
+}
+.veil {
+  background: linear-gradient(
+    90deg,
+    #f6f1e4 34%,
+    #f6f1e4dd 43%,
+    transparent 73%
+  );
+}
+.drifting {
+  position: absolute;
+  bottom: 11%;
+  width: 13%;
+  left: 47%;
+  transform: translateY(calc((0.5 - var(--t, 0.5)) * 160%))
+    rotate(calc(var(--t, 0.5) * 150deg));
+  filter: drop-shadow(6px 12px 12px #3c382726);
+  z-index: -1;
+}
+.narration {
+  position: absolute;
+  top: 50%;
+  left: var(--edge);
+  transform: translateY(calc(-50% + (0.5 - var(--t, 0.5)) * 35%));
+  width: 45%;
+}
+.narration p {
+  margin: 28px 0;
+  max-width: 390px;
+}
+.picks {
+  padding-block: 8vw;
+}
+.textures {
+  text-align: center;
+  padding-block: 0 9vw;
+}
+.textures .label {
+  justify-content: center;
+}
+.textures .label:before {
+  display: none;
+}
+.textures h2 {
+  margin-bottom: 5vw;
+}
+.textures .photo {
+  border-radius: 50%;
+  transform: scale(calc(0.72 + var(--open, 1) * 0.28));
+}
+.textures a:nth-child(2) {
+  transform: translateY(calc((var(--t, 0.5) - 0.3) * 22%));
+}
+.textures .tiles {
+  gap: 6%;
+}
+.textures h3 {
+  justify-content: center;
+  gap: 18px;
+}
+.ritual {
+  border-top: 1px solid var(--line);
+  padding-block: 7vw;
+}
+.ritual > div:first-child {
+  top: calc(var(--bar) + 42px);
+}
+.ritual .photo {
+  border-radius: 48% 48% 0 0;
+  transform: translateY(calc((0.5 - var(--t, 0.5)) * 12%));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .current .bottle {
+    animation: levitate 7s ease-in-out infinite alternate;
+  }
+  .current .float img {
+    animation: wind 8s ease-in-out infinite alternate;
+  }
+  .current .float:nth-child(odd) img {
+    animation-delay: -4s;
+  }
+  .seen .rail article {
+    animation: rise 0.75s both;
+  }
+  .seen .rail article:nth-child(2) {
+    animation-delay: 0.11s;
+  }
+  .seen .rail article:nth-child(3) {
+    animation-delay: 0.22s;
+  }
+  .seen .rail article:nth-child(4) {
+    animation-delay: 0.33s;
+  }
+}
+@keyframes levitate {
+  from {
+    translate: 0 -1%;
+  }
+  to {
+    translate: 0 1.6%;
+    rotate: 1.8deg;
+  }
+}
+@keyframes wind {
+  to {
+    translate: 2% 5%;
+    rotate: 6deg;
+  }
+}
+.lettering span {
+  right: 62.6%;
+}
+.lettering em {
+  left: 62.6%;
+}
+.set1 .lettering span {
+  right: 65%;
+}
+.set1 .lettering em {
+  left: 64%;
+}
+.set2 .lettering em {
+  left: 62.8%;
+}
+.float6 {
+  top: 14%;
+}
+@media (min-aspect-ratio: 17/10) {
+  .float0 {
+    width: 18%;
+  }
+  .float1 {
+    width: 20%;
+    bottom: -17%;
+  }
+  .float2 {
+    top: 20%;
+    width: 7%;
+  }
+  .float6 {
+    top: 9%;
+    width: 4.7%;
+  }
+  .float7 {
+    top: 21%;
+    width: 7%;
+  }
+  .float3 {
+    top: 55%;
+    width: 10%;
+  }
+  .float5 {
+    width: 8%;
+  }
+  .set1 .float2,
+  .set2 .float2 {
+    width: 8.5%;
+    top: 16%;
+  }
+  .set1 .float3,
+  .set2 .float3 {
+    width: 12%;
+    top: 52%;
+  }
+  .set1 .float7,
+  .set2 .float7 {
+    width: 8%;
+    top: 21%;
+  }
+  .choice {
+    bottom: 5%;
+    gap: 13px;
+  }
+}
+@media (max-width: 1100px) {
+  :root {
+    --bar: 76px;
+  }
+  header .logo {
+    font-size: 26px;
+    gap: 8px;
+  }
+  .logo svg {
+    width: 39px;
+  }
+  .count span {
+    width: 56px;
+  }
+  .count {
+    margin-left: 3px;
+    gap: 10px;
+  }
+  footer section {
+    grid-template-columns: 1fr 1fr;
+  }
+  .steps .between {
+    padding-block: 14px;
+  }
+  .skip {
+    font-size: 12px;
+  }
+  .rail article {
+    flex-basis: calc((100% - 44px) / 3);
+  }
+}
+@media (max-width: 999px) {
+  header .logo {
+    grid-column: 2;
+    justify-self: center;
+  }
+  header .mobile {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+  .atlas {
+    gap: 7%;
+  }
+  .scent-list h2 {
+    font-size: 42px;
+  }
+  .narration {
+    width: 55%;
+  }
+  .narration p {
+    max-width: 330px;
+  }
+  .lettering span {
+    right: 63%;
+  }
+  .lettering em {
+    left: 63%;
+  }
+  .eyebrow {
+    font-size: 10px;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (min-width: 701px) {
+  .vessel {
+    height: 32vw;
+  }
+  .float0 {
+    top: -12%;
+    width: 29%;
+  }
+  .float1 {
+    width: 35%;
+    bottom: 2%;
+  }
+  .float3 {
+    width: 16%;
+  }
+  .float2,
+  .float7 {
+    width: 12%;
+  }
+  .cast {
+    top: 62%;
+  }
+  .choice {
+    bottom: 17%;
+  }
+  .eyebrow {
+    top: 13%;
+  }
+  .theatre {
+    min-height: 685px;
+  }
+  .options button {
+    padding-block: 14px;
+  }
+}
+@media (max-width: 700px) {
+  :root {
+    --bar: 68px;
+  }
+  header .logo {
+    font-size: clamp(20px, 5.7vw, 28px);
+    gap: 6px;
+  }
+  .logo svg {
+    width: 32px;
+  }
+  .tools {
+    gap: 11px;
+  }
+  .tools button svg,
+  .tools a svg {
+    width: 19px;
+  }
+  .tools b {
+    font-size: 10px;
+    line-height: 16px;
+    min-width: 16px;
+    top: 3px;
+    right: -7px;
+  }
+  .theatre {
+    min-height: 550px;
+  }
+  .eyebrow {
+    top: 5%;
+    gap: 12px;
+    font-size: 9px;
+  }
+  .eyebrow span {
+    width: 22px;
+  }
+  .lettering {
+    top: 14.25%;
+    justify-content: center;
+    gap: 0.22em;
+    font-size: min(14vw, 8svh);
+    letter-spacing: -0.06em;
+    transform: translateY(calc(-50% - var(--swell) * 5%));
+  }
+  .composition .lettering > * {
+    position: static;
+    font-size: inherit;
+    translate: 0 12px;
+  }
+  .composition.current .lettering > * {
+    translate: 0 0;
+  }
+  .set1 .lettering,
+  .set2 .lettering {
+    font-size: min(11vw, 7.3svh);
+  }
+  .vessel {
+    top: 44.5%;
+    height: min(39%, 71vw);
+  }
+  .set1 .vessel {
+    height: min(32%, 59vw);
+  }
+  .cast {
+    top: 66%;
+    width: 38vw;
+  }
+  .float {
+    --parallax: 15;
+    --travel: 4;
+  }
+  .float0 {
+    top: 18%;
+    left: -16%;
+    width: 38%;
+    --angle: 120deg;
+  }
+  .float1 {
+    width: 42%;
+    right: -17%;
+    bottom: 10%;
+  }
+  .float2 {
+    width: 13%;
+    left: 10%;
+    top: 52%;
+    --angle: 17deg;
+  }
+  .float3 {
+    width: 23%;
+    left: 5%;
+    top: 63%;
+    --travel: 6;
+  }
+  .float4 {
+    top: 38%;
+    left: 11%;
+    width: 10%;
+  }
+  .float5 {
+    top: 59%;
+    right: 14%;
+    width: 14%;
+  }
+  .float6 {
+    top: 23%;
+    right: 29%;
+    width: 9%;
+  }
+  .float7 {
+    top: 29%;
+    right: 3%;
+    width: 18%;
+  }
+  .set1 .float2,
+  .set2 .float2 {
+    top: 28%;
+    left: 3%;
+    width: 19%;
+  }
+  .set1 .float3,
+  .set2 .float3 {
+    top: 60%;
+    left: 3%;
+    width: 23%;
+  }
+  .set1 .float7,
+  .set2 .float7 {
+    top: 26%;
+    width: 21%;
+    right: 3%;
+  }
+  .choice {
+    bottom: 12.9%;
+    gap: 1.75svh;
+  }
+  .choice h1 {
+    font-size: 13px;
+  }
+  .choice .btn {
+    min-height: 47px;
+    font-size: 13px;
+  }
+  .controls,
+  .skip {
+    bottom: 2.5%;
+  }
+  .controls {
+    left: 5%;
+    gap: 7px;
+  }
+  .controls .circle {
+    width: 39px;
+    height: 39px;
+  }
+  .count {
+    font-size: 10px;
+    gap: 6px;
+  }
+  .count span {
+    width: 8vw;
+  }
+  .skip {
+    right: 5%;
+    font-size: 11px;
+    height: 39px;
+    gap: 7px;
+    padding: 0 10px;
+  }
+  .atlas {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding-block: 60px;
+  }
+  .still-life {
+    position: relative;
+    top: 0;
+    width: 85%;
+    margin: auto;
+  }
+  .art {
+    aspect-ratio: 1.26;
+  }
+  .collection-link {
+    display: none;
+  }
+  .scent-list {
+    padding: 0;
+  }
+  .scent-list h2 {
+    font-size: 38px;
+    margin-block: 16px 25px;
+  }
+  .options button {
+    padding: 11px 0;
+    gap: 14px;
+    font-size: 26px;
+  }
+  .options button img {
+    width: 38px;
+  }
+  .compact {
+    display: flex;
+    margin-top: 22px;
+    width: 100%;
+    font-size: 14px;
+  }
+  .manifest {
+    height: 730px;
+  }
+  .water {
+    left: 0;
+    width: 100%;
+    height: 62%;
+  }
+  .veil {
+    background: linear-gradient(0deg, #f6f1e4 42%, transparent 68%);
+  }
+  .drifting {
+    left: 70%;
+    bottom: 42%;
+    width: 23%;
+  }
+  .narration {
+    top: auto;
+    bottom: 7%;
+    width: 86%;
+    transform: none;
+  }
+  .narration p {
+    font-size: 14px;
+    max-width: 100%;
+    margin: 24px 0;
+  }
+  .narration h2 {
+    font-size: clamp(32px, 9vw, 46px);
+  }
+  .picks {
+    padding-block: 60px;
+  }
+  .picks h2,
+  .textures h2 {
+    font-size: 37px;
+  }
+  .rail article {
+    flex-basis: 74%;
+  }
+  .textures .tiles {
+    gap: 22px;
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .textures .tiles a {
+    display: flex;
+    align-items: center;
+    gap: 6%;
+  }
+  .textures .photo {
+    width: 32%;
+  }
+  .textures a:nth-child(2) {
+    transform: none;
+  }
+  .textures h3 {
+    gap: 9px;
+    font-size: 26px;
+  }
+  .textures .label,
+  .textures h2 {
+    display: block;
+    text-align: left;
+  }
+  .ritual {
+    padding-block: 46px;
+  }
+  .ritual > div:first-child {
+    top: auto;
+  }
+  .ritual .photo {
+    aspect-ratio: 1.15;
+    transform: none;
+  }
+  .switches {
+    gap: 8px 15px;
+  }
+  .switches button {
+    font-size: 13px;
+  }
+  footer section,
+  .ritual {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  footer .foot {
+    padding-block: 40px;
+  }
+}
+@media (max-width: 359px) {
+  .controls .circle {
+    width: 35px;
+    height: 35px;
+  }
+  .count span {
+    width: 20px;
+  }
+  .skip {
+    font-size: 10px;
+  }
+  header .logo {
+    font-size: 19px;
+  }
+}
+@media (max-height: 600px) and (min-width: 701px) {
+  :root {
+    --bar: 58px;
+  }
+  .theatre {
+    min-height: 430px;
+  }
+  .float4,
+  .float6 {
+    display: none;
+  }
+  .choice {
+    gap: 10px;
+    bottom: 4%;
+  }
+  .choice .btn {
+    min-height: 42px;
+  }
+  .choice h1 {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story {
+    height: auto;
+  }
+  .theatre,
+  .still-life {
+    position: relative;
+    top: 0;
+  }
+  .art,
+  .manifest {
+    clip-path: none;
+  }
+  .art img,
+  .textures .photo,
+  .textures a:nth-child(2),
+  .ritual .photo,
+  .wall {
+    transform: none;
+  }
+  .narration {
+    --t: 0.5;
+  }
+}
+@media (min-width: 701px) {
+  .set1 .float7,
+  .set2 .float7 {
+    top: 18%;
+    width: min(10vw, 17svh);
+  }
+  .set1 .float2,
+  .set2 .float2 {
+    top: 17%;
+    width: min(11vw, 17svh);
+  }
+  .float3 {
+    top: 55%;
+  }
+  .float2,
+  .float7 {
+    max-width: 16svh;
+  }
+  .float6 {
+    top: 12%;
+    max-width: 8svh;
+  }
+  .set1 .float3,
+  .set2 .float3 {
+    top: 53%;
+  }
+  .float5 {
+    top: 55%;
+  }
+  .set2 .lettering em {
+    font-size: 7.4vw;
+  }
+  .set1 .lettering em {
+    font-size: 6.8vw;
+  }
+}
+@media (max-width: 700px) {
+  .composition.set1 .lettering em,
+  .composition.set2 .lettering em {
+    font-size: inherit;
+  }
+  .theatre .composition .float {
+    --travel: 4;
+  }
+  .theatre .composition .float1 {
+    bottom: 15%;
+    right: -20%;
+  }
+  .theatre .composition .float0 {
+    top: 20%;
+  }
+  .theatre .composition .float3 {
+    top: 60%;
+  }
+  .theatre .composition .float7 {
+    right: 1%;
+  }
+  .theatre .composition .float6 {
+    top: 22%;
+    right: 28%;
+  }
+}
+@media (max-width: 700px) and (min-aspect-ratio: 3/5) {
+  .theatre .composition .float0,
+  .theatre .composition .float1 {
+    width: 30%;
+  }
+  .theatre .composition .float3,
+  .theatre .composition .float7,
+  .theatre .composition .float2 {
+    width: 14%;
+  }
+  .theatre .composition .float3 {
+    left: 10%;
+  }
+  .theatre .composition .float6 {
+    width: 7%;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  @keyframes reading {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    header.overlay:after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 100%;
+      height: 2px;
+      transform-origin: left;
+      background: #8b956c;
+      animation: reading linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skip svg {
+    animation: hint 1.8s ease-in-out infinite alternate;
+  }
+}
+@keyframes hint {
+  to {
+    translate: 0 4px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .composition .lettering > * {
+    opacity: 0;
+    transition:
+      opacity 0.15s,
+      translate 0.6s cubic-bezier(0.15, 0.7, 0.22, 1);
+  }
+  .composition.current .lettering > * {
+    opacity: 1;
+    transition:
+      opacity 0.42s 0.17s,
+      translate 0.65s cubic-bezier(0.15, 0.7, 0.22, 1);
+  }
+  .composition:not(.current) .lettering span {
+    translate: -4vw 0;
+  }
+  .composition:not(.current) .lettering em {
+    translate: 4vw 0;
+  }
+}

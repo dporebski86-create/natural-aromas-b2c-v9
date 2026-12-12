@@ -1,0 +1,82 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> natural-aromas-v9@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2235 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                          0.70 kB │ gzip:   0.44 kB
+dist/assets/manrope-vietnamese-500-normal-DtG5ncju.woff2                 4.36 kB
+dist/assets/manrope-vietnamese-700-normal-CcWjSSbE.woff2                 4.55 kB
+dist/assets/manrope-greek-700-normal-DDD4owwM.woff2                      5.22 kB
+dist/assets/manrope-greek-500-normal-cBQ2nLmj.woff2                      5.27 kB
+dist/assets/manrope-vietnamese-500-normal-BhSbtv_i.woff                  6.06 kB
+dist/assets/manrope-vietnamese-700-normal-CG-GMZPe.woff                  6.36 kB
+dist/assets/manrope-greek-700-normal-SiCrP_HI.woff                       6.74 kB
+dist/assets/cormorant-garamond-vietnamese-500-normal-BZGLGj12.woff2      6.75 kB
+dist/assets/manrope-greek-500-normal-r3VCyTlr.woff                       6.76 kB
+dist/assets/cormorant-garamond-vietnamese-500-italic-D3igDnAQ.woff2      6.89 kB
+dist/assets/manrope-cyrillic-500-normal-C_KgmX_m.woff2                   7.80 kB
+dist/assets/manrope-cyrillic-700-normal-xxA9VfpE.woff2                   7.80 kB
+dist/assets/manrope-latin-ext-500-normal-C3lbtnjO.woff2                  8.31 kB
+dist/assets/manrope-latin-ext-700-normal-CGsp_zEF.woff2                  8.45 kB
+dist/assets/cormorant-garamond-vietnamese-500-normal-DqXqCC0q.woff       9.33 kB
+dist/assets/cormorant-garamond-vietnamese-500-italic-C-296ow0.woff       9.61 kB
+dist/assets/manrope-cyrillic-700-normal-4mLii7EA.woff                   10.00 kB
+dist/assets/manrope-cyrillic-500-normal-C_8RsjGI.woff                   10.00 kB
+dist/assets/manrope-latin-ext-500-normal-DlpNF_RV.woff                  11.40 kB
+dist/assets/manrope-latin-ext-700-normal-B38a5qGG.woff                  11.48 kB
+dist/assets/cormorant-garamond-cyrillic-500-italic-DVnfXoMy.woff2       12.70 kB
+dist/assets/cormorant-garamond-cyrillic-500-normal-CyAY5ZLS.woff2       12.92 kB
+dist/assets/cormorant-garamond-cyrillic-ext-500-normal-Yta7XZ9C.woff2   14.09 kB
+dist/assets/manrope-latin-500-normal-oWi-1Cqs.woff2                     14.33 kB
+dist/assets/manrope-latin-700-normal-Dm28137k.woff2                     14.45 kB
+dist/assets/cormorant-garamond-cyrillic-ext-500-italic-ClXnudBg.woff2   14.82 kB
+dist/assets/cormorant-garamond-cyrillic-500-normal-DkJXBcIH.woff        15.76 kB
+dist/assets/cormorant-garamond-cyrillic-500-italic-C9gO-8KC.woff        16.00 kB
+dist/assets/cormorant-garamond-cyrillic-ext-500-normal-lsPpqi9g.woff    17.55 kB
+dist/assets/manrope-latin-500-normal-D1DvzhCK.woff                      18.43 kB
+dist/assets/manrope-latin-700-normal-CFx_F9Gr.woff                      18.59 kB
+dist/assets/cormorant-garamond-cyrillic-ext-500-italic-DakTmaFY.woff    19.06 kB
+dist/assets/cormorant-garamond-latin-ext-500-normal-CH1kM7og.woff2      20.20 kB
+dist/assets/cormorant-garamond-latin-ext-500-italic-CE7zdTnu.woff2      20.38 kB
+dist/assets/cormorant-garamond-latin-500-normal-BsRWmXhO.woff2          23.31 kB
+dist/assets/cormorant-garamond-latin-500-italic-Y14P-dkT.woff2          23.92 kB
+dist/assets/cormorant-garamond-latin-ext-500-normal-DYeaGGzO.woff       28.28 kB
+dist/assets/cormorant-garamond-latin-ext-500-italic-CalKM9tT.woff       28.86 kB
+dist/assets/cormorant-garamond-latin-500-normal-zIXX3Q-H.woff           31.37 kB
+dist/assets/cormorant-garamond-latin-500-italic-DhNIfkTX.woff           33.17 kB
+dist/assets/index-vN3KuVta.css                                          67.67 kB │ gzip:  22.46 kB
+dist/assets/Shop-DWyj_U-Y.js                                             8.15 kB │ gzip:   3.21 kB
+dist/assets/index-Cfl4zjC1.js                                          258.82 kB │ gzip:  82.20 kB
+dist/assets/studio-BUJCiZUL.js                                         665.35 kB │ gzip: 183.51 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../eight/node_modules/lucide-react/dist/esm/Icon.mjs" may not be preserved when bundling.
+   ╭─[ ../eight/node_modules/lucide-react/dist/esm/Icon.mjs:2:1 ]
+   │
+ 2 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../eight/node_modules/lucide-react/dist/esm/context.mjs" may not be preserved when bundling.
+   ╭─[ ../eight/node_modules/lucide-react/dist/esm/context.mjs:2:1 ]
+   │
+ 2 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+✓ built in 258ms

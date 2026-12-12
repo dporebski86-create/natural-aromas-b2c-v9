@@ -1,0 +1,18 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> natural-aromas-v9@0.1.0 test:commerce
+> node --test tests/commerce.mjs
+
+✔ 52 warianty, brak cen, walidacja ilości i wycofanie całego koszyka (15.416668ms)
+✔ Cena serwera, powtórzenie i kolizja tokenu, anulowanie raz (3.042274ms)
+✔ Ochrona przed nadpisaniem nowego stanu i sprzedażą ostatniej sztuki dwukrotnie (1.082914ms)
+✔ Restart bazy, brak podwójnego zdarzenia rozliczeniowego (2.498363ms)
+✔ API lokalne odrzuca niezalogowany dostęp, obce źródło i błędny klucz (25.903249ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 182.140209

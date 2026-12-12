@@ -1,0 +1,154 @@
+.office9 {
+  min-height: 100vh;
+  background: #f6f6ef;
+  display: grid;
+  grid-template-columns: 255px minmax(0, 1fr);
+  font:
+    500 14px/1.55 Manrope,
+    sans-serif;
+  color: #1c382c;
+}
+.office9 aside {
+  background: #17372e;
+  color: #fffaf0;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.brand9 {
+  font: 500 31px var(--serif);
+  letter-spacing: -0.05em;
+}
+.office9 aside div + small {
+  color: #d8d9bc;
+  margin-bottom: 24px;
+}
+.office9 section {
+  padding: 5vw;
+  max-width: 1280px;
+  width: 100%;
+  margin-inline: auto;
+}
+.office9 h1 {
+  font: 500 clamp(36px, 4vw, 70px)/1.07 var(--serif);
+  letter-spacing: -0.05em;
+  margin: 0 0 16px;
+}
+.office9 input {
+  background: #fff;
+  border: 1px solid #c9cdbf;
+  border-radius: 8px;
+  padding: 12px;
+  width: 100%;
+  margin: 8px 0 16px;
+}
+.office9 button,
+.office9 a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 15px;
+  border-radius: 9px;
+  font-weight: 700;
+}
+.office9 button {
+  background: #204238;
+  color: white;
+}
+.office9 aside button,
+.office9 aside a {
+  background: transparent;
+  width: 100%;
+}
+.office9 button[aria-pressed="true"],
+.office9 button:hover,
+.office9 a:hover {
+  background: #dce7ca;
+  color: #17372e;
+}
+.office9 small {
+  display: block;
+  font-size: 12px;
+}
+.stats9 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 18px 0;
+}
+.stats9 div,
+.paper9,
+.login9 {
+  background: white;
+  border: 1px solid #e2e4d9;
+  border-radius: 16px;
+  padding: clamp(14px, 2vw, 36px);
+}
+.stats9 strong {
+  display: block;
+  font: 500 clamp(26px, 3vw, 54px) var(--serif);
+  letter-spacing: -0.04em;
+}
+.login9 {
+  max-width: 490px;
+  margin: 10vh auto 0;
+}
+.top9,
+.item9 {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.item9,
+.order9 {
+  padding: 18px 0;
+  border-bottom: 1px solid #dde2d8;
+  overflow-wrap: anywhere;
+}
+.item9 div {
+  flex: 1;
+  min-width: 145px;
+}
+.item9 input {
+  width: 93px;
+  margin: 0;
+}
+.order9 button {
+  margin: 4px 8px 4px 0;
+}
+.office9 [role="alert"] {
+  padding: 12px;
+  background: #ffe5cb;
+  color: #582d18;
+  position: sticky;
+  bottom: 15px;
+}
+@media (max-width: 850px) {
+  .office9 {
+    display: block;
+  }
+  .office9 aside {
+    padding: 15px;
+    display: block;
+  }
+  .office9 aside button,
+  .office9 aside a {
+    width: auto;
+    padding: 8px;
+  }
+  .office9 aside div + small {
+    margin-bottom: 8px;
+  }
+  .stats9 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stats9 div:last-child {
+    grid-column: span 2;
+  }
+  .login9 {
+    margin-top: 14px;
+  }
+}
